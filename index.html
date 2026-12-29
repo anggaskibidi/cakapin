@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F4EEE2">
+  <title>Cakapin — Translate yang ngerti gaya lo.</title>
+  <meta name="description" content="Cakapin nerjemahin bahasa Indonesia sehari-hari — slang, wkwk, coy — jadi English kasual yang natural. ID ↔ EN, langsung di browser, gratis.">
+  <!-- Ganti https://cakapin.vercel.app di canonical, og:url, og:image, dan twitter:image kalau domain final lo beda. -->
+  <link rel="canonical" href="https://cakapin.vercel.app/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cakapin">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://cakapin.vercel.app/">
+  <meta property="og:title" content="Cakapin — Translate yang ngerti gaya lo.">
+  <meta property="og:description" content="Slang, wkwk, coy — diterjemahin jadi English kasual yang natural, bukan kaku. ID ↔ EN, langsung di browser.">
+  <meta property="og:image" content="https://cakapin.vercel.app/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cakapin mengubah pesan santai 'gimana sih lo, udah makan belum? wkwk' jadi 'how's it going, you eaten yet? lol'">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cakapin — Translate yang ngerti gaya lo.">
+  <meta name="twitter:description" content="Slang, wkwk, coy — diterjemahin jadi English kasual yang natural, bukan kaku. ID ↔ EN, langsung di browser.">
+  <meta name="twitter:image" content="https://cakapin.vercel.app/og-image.png">
+  <meta name="twitter:image:alt" content="Cakapin mengubah pesan santai 'gimana sih lo, udah makan belum? wkwk' jadi 'how's it going, you eaten yet? lol'">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand-block">
+        <a class="brand" href="#" aria-label="Cakapin, ke atas">
+          <span class="brand-mark" aria-hidden="true">c</span>
+          <span class="brand-name">cakapin<span class="brand-dot">.</span></span>
+        </a>
+        <p class="brand-tag">Translate yang ngerti gaya lo.</p>
+      </div>
+      <button id="btnSettings" class="btn btn-quiet" type="button">
+        <span class="btn-icon" aria-hidden="true">⚙</span> Setelan
+      </button>
+    </header>
+
+    <section class="control-bar" aria-label="Aturan terjemahan">
+      <div class="control-block">
+        <span class="control-label" id="dirLabel">Arah</span>
+        <div class="segmented" role="group" aria-labelledby="dirLabel">
+          <button class="seg is-active" type="button" data-dir="id-en" aria-pressed="true">ID <span class="arrow">→</span> EN</button>
+          <button class="seg" type="button" data-dir="en-id" aria-pressed="false">EN <span class="arrow">→</span> ID</button>
+        </div>
+      </div>
+
+      <div class="control-block control-block-tone">
+        <span class="control-label" id="toneLabel">Gaya</span>
+        <div class="segmented tone-seg" role="group" aria-labelledby="toneLabel">
+          <button class="seg is-active" type="button" data-tone="santai" aria-pressed="true" title="Santai, kayak ngobrol sama temen">Santai</button>
+          <button class="seg" type="button" data-tone="gaul" aria-pressed="false" title="Lebih gaul, ada slang Gen Z">Gaul</button>
+          <button class="seg" type="button" data-tone="sopan" aria-pressed="false" title="Sopan dan ramah">Sopan</button>
+          <button class="seg" type="button" data-tone="formal" aria-pressed="false" title="Baku dan formal">Formal</button>
+        </div>
+      </div>
+
+      <button id="enginePill" class="engine-pill" type="button" title="Ganti mesin terjemahan">
+        <span class="engine-dot" id="engineDot" aria-hidden="true"></span>
+        <span class="engine-pill-text">
+          <span class="engine-pill-label">Mesin</span>
+          <strong id="enginePillName">Auto · AI gratis</strong>
+        </span>
+        <span class="engine-pill-arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <main class="workspace">
+      <section class="panel source-panel" aria-labelledby="sourceTitle">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="step-no">01</span>
+            <h2 id="sourceTitle">Pesan lo</h2>
+          </div>
+          <span class="meta" id="charCount">0/800</span>
+        </div>
+        <label class="sr-only" for="inputText" id="inputLabel">Tulis pesan bahasa Indonesia</label>
+        <textarea id="inputText" class="input-area" maxlength="800" rows="6" spellcheck="false" autocomplete="off" autocapitalize="sentences" placeholder="Tulis pesan santai lo di sini…"></textarea>
+        <div class="examples" aria-label="Contoh kalimat">
+          <span class="examples-label">Coba:</span>
+          <div class="chips" id="exampleChips"></div>
+        </div>
+        <div class="panel-foot">
+          <span class="hint">Ctrl + Enter buat langsung translate</span>
+          <button id="btnClear" class="btn btn-text" type="button">Bersihin</button>
+        </div>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="resultTitle">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="step-no">02</span>
+            <h2 id="resultTitle">Hasilnya</h2>
+          </div>
+          <span class="badge" id="engineBadge">Siap</span>
+        </div>
+        <div class="bubble-stage">
+          <div class="bubble" id="outputBubble" aria-live="polite">
+            <div class="bubble-meta">
+              <span class="bubble-lang" id="bubbleLang">EN</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span class="bubble-tone" id="bubbleTone">Santai</span>
+            </div>
+            <p class="bubble-text is-placeholder" id="outputText">Hasil terjemahannya bakal muncul di sini. Santai aja, nggak bakal kaku.</p>
+          </div>
+          <p class="status-note" id="statusNote" hidden></p>
+        </div>
+        <div class="panel-foot result-foot">
+          <span class="hint" id="resultHint">Tone: Santai — kayak ngobrol sama temen.</span>
+          <div class="result-actions">
+            <button id="btnSpeak" class="btn btn-quiet" type="button" disabled>Dengerin</button>
+            <button id="btnCopy" class="btn btn-primary" type="button" disabled>Copy</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="history-section" id="historySection" aria-labelledby="historyTitle" hidden>
+      <div class="history-head">
+        <h2 id="historyTitle">Riwayat <span class="history-count" id="historyCount"></span></h2>
+        <button id="btnClearHistory" class="btn btn-text" type="button">Hapus riwayat</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Cakapin jalan langsung di browser lo. Teks cuma dikirim ke layanan penerjemah buat diproses — nggak ada database di tengah.</p>
+      <p class="footer-mono">ID ↔ EN · dibuat buat ngobrol, bukan buat skripsi</p>
+    </footer>
+  </div>
+
+  <!-- Modal setelan -->
+  <div class="modal" id="settingsModal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">Setelan</p>
+          <h2 id="settingsTitle">Atur cara Cakapin nerjemahin</h2>
+        </div>
+        <button class="icon-btn" id="btnCloseSettings" type="button" aria-label="Tutup setelan">×</button>
+      </div>
+
+      <div class="modal-body">
+        <fieldset class="field-group">
+          <legend>Mesin terjemahan</legend>
+          <label class="choice">
+            <input type="radio" name="engineMode" value="auto">
+            <span class="choice-body">
+              <span class="choice-title">Auto <span class="tag-rec">rekomendasi</span></span>
+              <span class="choice-desc">Hasil klasik langsung muncul, terus dirapihin pakai AI gratis kalau kuota lagi tersedia. Kalau AI kena limit, klasik tetap jalan.</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="engineMode" value="classic">
+            <span class="choice-body">
+              <span class="choice-title">Klasik aja</span>
+              <span class="choice-desc">Instan, tanpa AI dan tanpa akun. Ngandelin kamus gaya Cakapin + mesin terjemahan gratis.</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="engineMode" value="custom">
+            <span class="choice-body">
+              <span class="choice-title">AI sendiri (pakai API key)</span>
+              <span class="choice-desc">Sambungin OpenAI, OpenRouter, Groq, DeepSeek, atau endpoint apa aja yang kompatibel sama format OpenAI.</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>Profil gaya lo <span class="legend-optional">(opsional)</span></legend>
+          <textarea id="profileText" class="field-input field-area" rows="3" maxlength="400" placeholder="Contoh: Anak kuliah 21 tahun, suka main game dan bola, ngobrol santai campur English, manggil temennya bro."></textarea>
+          <p class="field-hint">Dipakai AI biar hasilnya makin mirip cara ngomong lo. Disimpen cuma di browser ini.</p>
+        </fieldset>
+
+        <fieldset class="field-group custom-fields" id="customFields" hidden>
+          <legend>Koneksi AI lo</legend>
+          <div class="field-row">
+            <label class="field">
+              <span>Provider</span>
+              <select id="aiPreset" class="field-input">
+                <option value="openai">OpenAI</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="groq">Groq</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="custom">Custom / lainnya</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Model</span>
+              <input id="aiModel" class="field-input" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini">
+            </label>
+          </div>
+          <label class="field">
+            <span>Base URL</span>
+            <input id="aiBaseUrl" class="field-input" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+          </label>
+          <label class="field">
+            <span>API key</span>
+            <input id="aiApiKey" class="field-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+          </label>
+          <p class="field-hint">API key disimpen di localStorage browser ini doang dan cuma dikirim ke provider yang lo pilih. Kalau pake OpenRouter, base URL-nya udah otomatis.</p>
+        </fieldset>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-quiet" id="btnCancelSettings" type="button">Batal</button>
+        <button class="btn btn-primary" id="btnSaveSettings" type="button">Simpan setelan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
